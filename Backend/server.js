@@ -3,8 +3,8 @@ const app = express();
 app.get("/health", (req, res) => {
     res.json({ status: "ok", timestamp: new Date() });
 });
-app.get("/api/activities", (req, res) => {
-    console.log("Mise à jour de l’endpoint /api/activities"); // Modification différente
-    res.json([]);
+app.post("/api/activities", (req, res) => {
+    console.log("Nouvelle activité ajoutée");
+    res.status(201).json({ message: "Activité créée" });
 });
 app.listen(3000, () => console.log("VitalSync API on :3000"));
